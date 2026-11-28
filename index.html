@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow — Student Study Planner</title>
+  <script>
+    try {
+      if (localStorage.getItem("studyflow_theme_v1") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hidden checkbox used to toggle the mobile sidebar without JavaScript -->
+  <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu" />
+
+  <div class="app-container">
+    <!-- ==================== SIDEBAR NAVIGATION ==================== -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">StudyFlow</span>
+            <span class="brand-tag">Student Planner</span>
+          </div>
+          <!-- Close button shown on mobile -->
+          <label for="sidebar-toggle" class="sidebar-close-btn" aria-label="Close menu">&times;</label>
+        </div>
+
+        <nav class="sidebar-nav">
+          <p class="nav-label">Workspace</p>
+          <ul class="nav-list">
+            <li>
+              <a href="#dashboard" class="nav-link active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="#tasks" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+                <span>Study Tasks</span>
+                <span class="nav-badge" id="nav-pending-badge">3</span>
+              </a>
+            </li>
+            <li>
+              <a href="#progress" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="M18 17V9"></path>
+                  <path d="M13 17V5"></path>
+                  <path d="M8 17v-3"></path>
+                </svg>
+                <span>Study Progress</span>
+              </a>
+            </li>
+            <li>
+              <a href="#subjects" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span>Subjects</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Beginner-friendly daily motivation box in sidebar -->
+      <div class="sidebar-footer">
+        <div class="study-tip-card">
+          <div class="tip-header">
+            <span class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+              </svg>
+            </span>
+            <p class="tip-title">Daily Study Tip</p>
+          </div>
+          <p class="tip-body">Break big chapters into 25-minute focused sessions with short 5-minute breaks.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Backdrop overlay for mobile sidebar -->
+    <label for="sidebar-toggle" class="sidebar-overlay" aria-hidden="true"></label>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <label for="sidebar-toggle" class="mobile-menu-btn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </label>
+          <div class="header-title-wrap">
+            <h1 class="site-title">Student Study Planner</h1>
+            <p class="site-subtitle">Organize your daily study tasks, subjects, and deadlines</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span class="theme-label">Dark</span>
+          </button>
+
+          <a href="#add-task-modal" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Task</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="main-content">
+        <!-- 1. Summary Cards Section -->
+        <section id="dashboard" class="stats-grid" aria-label="Task Overview">
+          <article class="stat-card stat-card-total">
+            <div class="stat-icon stat-icon-total" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                <path d="M9 12h6"></path>
+                <path d="M9 16h4"></path>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Total Tasks</p>
+              <p class="stat-value" id="total-count">8</p>
+              <p class="stat-note" id="total-note">Across 4 active subjects</p>
+            </div>
+          </article>
+
+          <article class="stat-card stat-card-completed">
+            <div class="stat-icon stat-icon-completed" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Completed Tasks</p>
+              <p class="stat-value" id="completed-count">5</p>
+              <p class="stat-note" id="completed-note">Great momentum today!</p>
+            </div>
+          </article>
+
+          <article class="stat-card stat-card-pending">
+            <div class="stat-icon stat-icon-pending" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Pending Tasks</p>
+              <p class="stat-value" id="pending-count">3</p>
+              <p class="stat-note" id="pending-note">1 task due today</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 2. Study Progress & Subjects Grid -->
+        <section id="progress" class="overview-grid">
+          <!-- Overall Study Progress Card -->
+          <div class="card progress-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-header-icon icon-indigo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h2 class="card-title">Study Progress</h2>
+                  <p class="card-subtitle">Your overall task completion rate</p>
+                </div>
+              </div>
+              <span class="progress-badge" id="progress-badge">63% Done</span>
+            </div>
+
+            <div class="overall-progress">
+              <div class="progress-meta">
+                <span id="progress-summary">5 of 8 tasks completed</span>
+                <strong id="progress-percent">63%</strong>
+              </div>
+              <div class="progress-track" id="overall-progressbar" role="progressbar" aria-valuenow="63" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" id="overall-progress-fill" style="width: 63%;"></div>
+              </div>
+            </div>
+
+            <div class="subject-progress-list" id="subject-progress-list">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+
+          <!-- Subject Management Preview Card -->
+          <div id="subjects" class="card subjects-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-header-icon icon-teal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h2 class="card-title">Subjects</h2>
+                  <p class="card-subtitle">Organize tasks by course</p>
+                </div>
+              </div>
+              <span class="pill-count" id="subject-count-pill">4 Subjects</span>
+            </div>
+
+            <ul class="subject-list" id="subject-list">
+              <!-- Populated dynamically by script.js -->
+            </ul>
+          </div>
+        </section>
+
+        <!-- 3. Task List Section -->
+        <section id="tasks" class="card tasks-card" aria-label="Study Task List">
+          <div class="card-header tasks-header">
+            <div class="card-title-group">
+              <span class="card-header-icon icon-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+              </span>
+              <div>
+                <h2 class="card-title">Today's &amp; Upcoming Study Tasks</h2>
+                <p class="card-subtitle">Check off tasks as you finish them</p>
+              </div>
+            </div>
+
+            <div class="task-filters" id="task-filters" aria-label="Task Status Filters">
+              <button type="button" class="filter-chip active" data-filter="all">All (8)</button>
+              <button type="button" class="filter-chip" data-filter="pending">Pending (3)</button>
+              <button type="button" class="filter-chip" data-filter="completed">Completed (5)</button>
+            </div>
+          </div>
+
+          <ul class="task-list" id="task-list">
+            <!-- Populated dynamically by script.js -->
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== ADD TASK MODAL ==================== -->
+  <div id="add-task-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="card-title-group">
+          <span class="card-header-icon icon-indigo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </span>
+          <h2 id="modal-title" class="card-title">Add New Study Task</h2>
+        </div>
+        <a href="#close" class="modal-close" aria-label="Close modal">&times;</a>
+      </div>
+
+      <form class="task-form" id="task-form">
+        <div class="form-group">
+          <label for="task-name">Task Title</label>
+          <input type="text" id="task-name" placeholder="e.g., Revise Algebra Chapter 5" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-subject">Subject</label>
+            <select id="task-subject" required>
+              <option value="math">Mathematics</option>
+              <option value="cs">Computer Science</option>
+              <option value="physics">Physics</option>
+              <option value="english">English Literature</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-due">Due Date</label>
+            <input type="date" id="task-due" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="task-priority">Priority</label>
+          <select id="task-priority">
+            <option value="medium">Medium Priority</option>
+            <option value="high">High Priority</option>
+            <option value="low">Low Priority</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <a href="#close" class="btn btn-secondary">Cancel</a>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
